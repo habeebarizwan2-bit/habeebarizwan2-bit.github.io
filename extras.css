@@ -1,0 +1,327 @@
+/* The desktop on Fathima's laptop (drawn by desk.js) */
+.win .panel.desk{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:auto auto 1fr;gap:0 clamp(16px,2.2vw,30px);padding:0 clamp(14px,2vw,26px) clamp(14px,2vw,24px)}
+.dk-menu{grid-column:1/-1;display:flex;align-items:center;gap:18px;margin:0 calc(-1*clamp(14px,2vw,26px)) clamp(12px,1.6vw,20px);padding:6px 16px;background:rgb(255 255 255/.14);color:#fff8ef;font-size:13px;line-height:1.4}
+.dk-menu b{font-weight:700}.dk-menu span{opacity:.85}
+.dk-menu svg{width:46px;height:14px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}.dk-menu .f{fill:currentColor;stroke:none}
+.dk-menu em{font-style:normal;white-space:pre;font-variant-numeric:tabular-nums}
+.desk .desk-hi{grid-column:1;grid-row:2}
+.desk .desk-hi p{margin:4px 0 14px}
+.desk .dapps{grid-column:1;grid-row:3;gap:10px 4px}
+.desk .dwin{grid-column:2;grid-row:2/4;border-radius:12px;box-shadow:0 0 0 1px rgb(0 0 0/.25),0 26px 54px rgb(15 6 34/.55)}
+.desk .dapp{position:relative;padding:7px 2px 6px;text-shadow:0 1px 3px rgb(0 0 0/.45)}
+.desk .dapp .di{position:relative;overflow:hidden;width:60px;height:60px;border-radius:15px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 68%,#fff) 0%,var(--c) 52%,color-mix(in srgb,var(--c) 84%,#000) 100%);box-shadow:0 1px 1px rgb(0 0 0/.35),0 9px 16px rgb(0 0 0/.34),inset 0 1px 1px rgb(255 255 255/.55),inset 0 -2px 3px rgb(0 0 0/.22)}
+.desk .dapp svg{width:48px;height:48px;stroke:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.28))}
+.desk .dapp[aria-pressed=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
+.dk-bar{position:relative;display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;background:linear-gradient(#f7f0ec,#e8ddd8);border-bottom:1px solid #d3c5bf}
+.dk-bar i{width:12px;height:12px;border-radius:50%;background:#ee6a5f;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}.dk-bar i+i{background:#f5bd4f}.dk-bar i+i+i{background:#61c454}
+.dk-bar b{position:absolute;left:66px;right:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:13.5px;font-weight:700;color:#3a2c2a}
+.dk-bar span{margin-left:8px;font-weight:500;color:#76655f}
+.dk-art{display:block;width:100%;height:auto;border-bottom:1px solid #e3d7d1}
+.desk .dw-b{padding:13px 18px 16px}.desk .dw-b ul{margin-top:10px}
+.dk-play{animation:dkplay 7s linear infinite}@keyframes dkplay{to{transform:translateX(270px)}}
+.dk-sway{transform-box:fill-box;transform-origin:50% 0;animation:dksway 2.6s ease-in-out infinite alternate}@keyframes dksway{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+.dk-tw{animation:dktw 1.8s ease-in-out infinite alternate}@keyframes dktw{from{opacity:.45}}
+@media (max-width:760px){.win .panel.desk{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px}.dk-menu{margin-bottom:4px}.dk-menu span{display:none}.desk .desk-hi,.desk .dapps,.desk .dwin{grid-column:1;grid-row:auto}.desk .desk-hi p{margin:2px 0 0}.desk .dapp .di{width:56px;height:56px}}
+
+/* Creative direction: the story behind each collection. On a wide screen it sits in the empty sides of the slide ("right" = all on the right); on a small one, as cards below it. */
+.storybox{position:relative;margin-bottom:18px}
+.storybox .slidebox{margin-bottom:0}
+.storybox+.slide-hint,.storybox+.stext{margin-top:-8px}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.story{padding:18px 20px 20px;border-radius:14px;background:#fff8ef;color:#242d4b;box-shadow:0 8px 20px rgb(90 30 50/.16)}
+.story h4{margin:0 0 8px;font:400 clamp(24px,2.1vw,30px)/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.story h4::before{content:"";display:block;width:34px;height:3px;margin-bottom:12px;border-radius:9px;background:#e47c9a}
+.story p{margin:0 0 9px;font-size:15px;line-height:1.5}.story p:last-child{margin-bottom:0}
+.story dl{margin:0;font-size:14px;line-height:1.35}
+.story dl>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #f0d9df}.story dl>div:first-child{border-top:0;padding-top:0}
+.story dt{color:#7a3f52}.story dd{margin:0;font-weight:700;text-align:right}
+/* wide screens: white text straight on the pink slide, like the Polka and Lace page */
+@media (min-width:1000px){.storybox .stories{position:absolute;inset:0;display:block;margin:0;pointer-events:none}
+.storybox .story{position:absolute;top:32%;width:23.4%;padding:0;border-radius:0;background:none;box-shadow:none;color:#fff;pointer-events:auto}
+.storybox .story:first-child{left:2.7%}.storybox .story:last-child{right:2.7%}
+.storybox .story h4{margin:0 0 12px;font-size:clamp(26px,2.5vw,33px)}
+.storybox .story h4::before{display:none}.storybox .story h4::after{content:"";display:block;width:60px;height:2px;margin-top:10px;background:#fff}
+.storybox .story p{font-size:clamp(14px,1.24vw,16px);font-weight:500;line-height:1.5}
+.storybox .story dl{font-size:clamp(13.5px,1.18vw,15px)}.storybox .story dl>div{border-color:rgb(255 255 255/.4)}.storybox .story dt{color:#fff}
+.storybox.right .stories{inset:32% 4% auto 70.8%}.storybox.right .story{position:static;width:auto}.storybox.right .story+.story{margin-top:20px}.storybox.right .story+.story h4{display:none}}
+@media (max-width:620px){.stories{grid-template-columns:minmax(0,1fr)}}
+
+/* The gown by the door: graduation. A dusk sky, the gown on its stand, and room for the diploma and transcript. */
+.space.sp-graduation{--g:#2a2140;--k:#fff6ea;--a:#ffd58a;overflow-x:hidden;background:radial-gradient(34% 52% at 25% 50%,rgb(255 196 120/.62),rgb(255 170 110/.22) 55%,transparent 78%),radial-gradient(1.5px 1.5px at 12% 16%,#fff9 50%,transparent),radial-gradient(1px 1px at 38% 9%,#fffa 50%,transparent),radial-gradient(1.5px 1.5px at 64% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 88% 11%,#fffa 50%,transparent),radial-gradient(1px 1px at 78% 44%,#fff7 50%,transparent),linear-gradient(170deg,#1d1836 0%,#3b2a55 48%,#7d4164 100%)}
+.sp-graduation .bar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.grad{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:center;min-height:calc(100svh - 64px);padding-top:12px;padding-bottom:40px}
+.grad-gown{position:relative;display:grid;justify-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.grad-gown svg{display:block;height:min(62svh,560px);width:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 18px 26px rgb(10 4 20/.5));transition:transform .5s var(--back-out)}
+.grad-gown #gradstand,.grad-gown use{animation:none}
+@media (hover:hover) and (pointer:fine){.grad-gown:hover svg{transform:rotate(-1.5deg) translateY(-4px)}}
+.grad-gown span{margin-top:12px;padding:6px 14px;border-radius:99px;background:rgb(255 255 255/.14);font-size:14px;font-weight:600}
+.grad h1{font-size:clamp(52px,7.6vw,104px);line-height:.95}
+.grad-line{margin:16px 0 0;font:400 clamp(23px,2.4vw,32px)/1.2 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.grad-sub{margin:6px 0 0;font-size:16px;opacity:.88}
+.grad-text{margin:16px 0 0;max-width:52ch;font-size:clamp(16px,1.4vw,18px)}
+.grad-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.grad-facts li{padding:6px 14px;border-radius:99px;background:rgb(255 213 138/.16);color:#ffe3b0;font-size:14px;font-weight:600}
+.grad-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.grad-doc{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:#fff8ee;color:#3a1f33;text-decoration:none;box-shadow:0 14px 28px rgb(12 5 24/.32)}
+.grad-doc svg{flex:none;width:58px;height:58px}
+.grad-doc b{display:block;font:400 26px/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.grad-doc small{display:block;margin-top:4px;font-size:14px;line-height:1.3;color:#7a4a63}
+.grad-doc:not(a){background:rgb(255 248 238/.1);color:var(--k);box-shadow:inset 0 0 0 1.5px rgb(255 246 234/.35)}.grad-doc:not(a) small{color:#ffe3b0}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;opacity:0;animation:confetti var(--t,3.4s) cubic-bezier(.3,.4,.6,1) var(--d,0s) 1 both}
+@keyframes confetti{0%{opacity:0;transform:translate(0,0) rotate(0)}6%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--x,40px),92vh) rotate(var(--r,540deg)) rotateX(720deg)}}
+@media (max-width:760px){.grad{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;justify-items:center}.grad-gown svg{height:260px}.grad-text,.grad>div{width:100%}}
+@media (max-width:560px){.grad-docs{grid-template-columns:minmax(0,1fr)}}
+.grad-note{margin:14px 0 0;padding:14px 18px;max-width:58ch;border-left:3px solid #ffd58a;border-radius:0 12px 12px 0;background:rgb(255 213 138/.13);font:400 clamp(20px,1.9vw,25px)/1.25 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.grad-dip{margin-top:26px}
+.grad-dip h2{margin:0;font:400 28px/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.grad-dip p{margin:2px 0 12px;font-size:14px;opacity:.88}
+.dip-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dip-row button{overflow:hidden;aspect-ratio:3/4;padding:6px;border:0;border-radius:8px;background:#fffdf9;box-shadow:0 12px 24px rgb(12 5 24/.4);cursor:zoom-in;transition:transform .3s var(--back-out)}
+.dip-row img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+@media (hover:hover) and (pointer:fine){.dip-row button:hover{transform:translateY(-5px) rotate(-1deg)}}
+.dip-view{width:min(980px,100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;margin:auto;padding:0;border:0;border-radius:16px;background:#efe6ea;color:#3a1f33;overflow-y:auto;overscroll-behavior:contain}
+.dip-view::backdrop{background:rgb(18 9 32/.78)}
+.dip-view header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;background:#fff8ee;box-shadow:0 2px 10px rgb(40 15 40/.16)}
+.dip-view header b{font:400 25px/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.dip-view header button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#3a1f33;color:#fff8ee;font-weight:600;cursor:pointer}
+.dip-view img{display:block;width:calc(100% - 24px);height:auto;margin:12px;border-radius:6px;background:#fff;scroll-margin-top:76px}
+@media (max-width:560px){.dip-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dip-row:has(button:only-child){grid-template-columns:minmax(0,190px)}
+
+/* Marketing room: drawn boards in the Vivian slide style (they replace two picture slides) */
+.board{position:relative;overflow:hidden;margin-bottom:26px;padding:calc(clamp(24px,3.4vw,40px) + 46px) clamp(18px,3.6vw,48px) clamp(24px,3.6vw,46px);border-radius:10px;background:#e57c9a;color:#242d4b;box-shadow:0 6px 24px rgb(0 0 0/.12)}
+.board::before{content:"";position:absolute;inset:0 0 auto;height:46px;background:repeating-conic-gradient(#f7f6f4 0 25%,transparent 0 50%) 0 0/46px 46px}
+.board-h{display:grid;gap:10px;margin-bottom:clamp(18px,2.4vw,30px);color:#fff}
+.board-h h3{margin:0;font:400 clamp(40px,6vw,78px)/.95 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.board-h p{margin:0;max-width:60ch;font-size:clamp(16px,1.4vw,18px);font-weight:600;line-height:1.4}
+.board-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:stretch}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.steps li{padding:18px 20px 20px;border-radius:16px;background:#fbf5ec}
+.steps i{display:grid;place-items:center;width:32px;height:32px;margin-bottom:12px;border-radius:50%;background:#e57c9a;color:#fff;font:700 15px/1 "DM Sans","DM Sans Fallback",system-ui,sans-serif}
+.steps h4{margin:0 0 6px;font:400 clamp(24px,2.1vw,29px)/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.steps p{margin:0;font-size:15px;line-height:1.5}
+.nums{display:grid;gap:12px}
+.nums div{display:flex;flex-direction:column;justify-content:center;padding:14px 20px;border-radius:16px;background:#242d4b;color:#fff}
+.nums b{font:400 clamp(36px,3.6vw,50px)/1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;color:#ffc4d5}
+.nums span{margin-top:3px;font-size:14px;line-height:1.35}
+.mlooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:0}
+.mlooks figure{margin:0;text-align:center;color:#fff}
+.mlooks img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
+.mlooks b{display:block;margin-top:8px;font:400 23px/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.mlooks span{font-size:13px;font-weight:600}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(18px,2.4vw,28px) 0 0;padding:0;list-style:none;counter-reset:r}
+.road li{position:relative;padding:14px 16px 14px 18px;border-radius:14px;background:#242d4b;color:#fff;font-size:15px;font-weight:600;line-height:1.3}
+.road li::before{content:"Next";display:block;margin-bottom:3px;font-size:13px;color:#ffc4d5}
+.road li+li::before{content:"Then"}
+.road li+li::after{content:"";position:absolute;left:-9px;top:50%;width:9px;height:9px;margin-top:-5px;border-right:2.5px solid #fff;border-top:2.5px solid #fff;transform:rotate(45deg) translate(-2px,2px)}
+@media (max-width:860px){.board-g{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:first-child{grid-column:1/-1}.mlooks{max-width:440px;margin:0 auto}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.road li+li::after{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.nums div{padding:12px 14px}}
+
+/* Notebook: the research toolkit, three notes taped to the page */
+.kit{margin-top:clamp(34px,5vw,60px)}
+.kit>h2{margin:0;font:400 clamp(34px,4.4vw,54px)/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.kit>p{margin:6px 0 30px;max-width:56ch;font-size:17px}
+.kit-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;align-items:start}
+.kit-n{position:relative;padding:32px 20px 18px;border-radius:4px;background:#fffaf0;box-shadow:0 12px 26px rgb(70 45 20/.16)}
+.kit-n:nth-child(1){transform:rotate(-.7deg)}.kit-n:nth-child(2){transform:rotate(.6deg)}.kit-n:nth-child(3){transform:rotate(-.4deg)}
+.kit-n::before{content:"";position:absolute;left:50%;top:-12px;width:104px;height:25px;margin-left:-52px;background:rgb(242 182 199/.85);transform:rotate(-2deg);box-shadow:0 1px 3px rgb(90 40 50/.16)}
+.kit-n h3{margin:0 0 10px;font:400 27px/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.kit-n ul{margin:0;padding:0;list-style:none}
+.kit-n li+li{border-top:1px dashed rgb(43 33 27/.22)}
+.kit-t{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 0;color:inherit;text-decoration:none}
+.kit-t .ki{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%);box-shadow:0 4px 9px rgb(60 35 20/.24),inset 0 1px 1px rgb(255 255 255/.5)}
+.kit-t svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kit-t b{display:block;font-size:16px;line-height:1.25}.kit-t small{display:block;font-size:14px;line-height:1.35;opacity:.82}
+a.kit-t b{text-decoration:underline;text-decoration-color:rgb(163 48 59/.45);text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){a.kit-t:hover b{color:#a3303b}}
+@media (max-width:900px){.kit-g{grid-template-columns:minmax(0,1fr)}}
+
+/* Production board: what we started with */
+.board-s{margin:0 0 12px;color:#fff;font:400 clamp(26px,2.6vw,34px)/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 clamp(24px,3vw,36px);padding:0;list-style:none}
+.res li{padding:18px 16px;border-radius:16px;background:#242d4b;color:#fff}
+.res svg{display:block;width:44px;height:44px;margin-bottom:12px;fill:none;stroke:#ffc4d5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.res b{display:block;font:400 23px/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.res span{display:block;margin-top:6px;font-size:14px;line-height:1.4}
+@media (max-width:1000px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}.res li:first-child{grid-column:1/-1}}
+@media (max-width:520px){.res li{padding:14px}.res b{font-size:21px}}
+
+/* Certificates wall: frames that hold the real certificate */
+.frame.real{padding:9px;border-radius:4px;background:linear-gradient(150deg,#8a5230,#5c3219 60%,#47250f);box-shadow:0 12px 22px rgb(0 0 0/.38),inset 0 0 0 2px #a56a41}
+.frame.real[aria-pressed=true]{box-shadow:0 0 0 4px #ffd58a,0 18px 30px rgb(0 0 0/.4),inset 0 0 0 2px #a56a41}
+.frame.real img{display:block;width:100%;height:auto;max-height:180px;object-fit:cover;object-position:50% 0;border-radius:1px;background:#fff}
+.cert-pic{display:block;width:100%;margin-top:18px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 8px 20px rgb(60 30 10/.22);cursor:zoom-in}
+.cert-pic img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:50% 0}
+.cert-pic span{display:block;padding:9px 12px;background:#93441b;color:#fff6ea;font-size:14px;font-weight:600;text-align:center}
+
+/* Production plan board: before and now, side by side */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:stretch;margin:0 0 clamp(24px,3vw,36px)}
+.vs>div{padding:20px 22px;border-radius:16px;background:#fbf5ec}
+.vs>div:last-child{background:#242d4b;color:#fff}
+.vs b{display:block;font:400 clamp(26px,2.4vw,32px)/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.vs small{display:block;margin:3px 0 10px;font-size:14px;font-weight:600;color:#a33a5c}.vs>div:last-child small{color:#ffc4d5}
+.vs ul{margin:0;padding-left:19px;font-size:15px;line-height:1.5}.vs li+li{margin-top:5px}
+.vs>svg{align-self:center;justify-self:center;width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.steps.wide{grid-template-columns:repeat(4,minmax(0,1fr))}.board-g:has(.wide){grid-template-columns:minmax(0,1fr)}
+.board-s.gap{margin-top:clamp(24px,3vw,36px)}.board-s.gap+.road{margin-top:0}
+@media (max-width:1000px){.steps.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.vs{grid-template-columns:minmax(0,1fr);gap:8px}.vs>svg{transform:rotate(90deg)}}
+@media (max-width:520px){.steps.wide{grid-template-columns:minmax(0,1fr)}}
+
+/* Finance page: the orders bars, drawn over the slide. Tap one for its numbers. */
+.slide .obar{position:absolute;display:flex;padding:0;border:0;background:none;cursor:pointer}
+.obar i{display:block;height:100%;transform-origin:0 50%;animation:obar .8s var(--ease-out) backwards;animation-delay:calc(var(--n)*90ms + 250ms)}
+.obar i+i{animation-delay:calc(var(--n)*90ms + 550ms)}
+@keyframes obar{from{transform:scaleX(0)}}
+.obar:focus-visible,.obar[aria-pressed=true]{outline:3px solid #242d4b;outline-offset:3px}
+.otip{position:absolute;z-index:3;padding:9px 14px;border-radius:10px;background:#242d4b;color:#f4f0e6;font-size:clamp(12px,1.15vw,15px);font-weight:500;line-height:1.45;white-space:nowrap;box-shadow:0 6px 18px rgb(0 0 0/.22);pointer-events:none}
+.otip b{color:#ffc4d5}
+@media (max-width:760px){.slide:not(.big) .obar{pointer-events:none}}
+
+/* A headline on a little wooden sign that hangs from two ropes, in place of the picture at the top of a section */
+.signbox{position:relative;display:grid;justify-items:center;margin:calc(-1*clamp(20px,4vw,48px)) 0 clamp(34px,5vw,58px);padding-top:clamp(54px,7vw,84px)}
+.sign{position:relative;max-width:100%;padding:clamp(20px,2.8vw,34px) clamp(34px,6vw,84px) clamp(22px,3vw,38px);border-radius:14px 20px 12px 18px;transform-origin:50% -80px;background:linear-gradient(rgb(255 224 170/.22),rgb(70 30 8/.2)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .11' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .16 0 0 0 0 .05 1.8 0 0 0 -.68'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),#b5713f;box-shadow:0 18px 30px rgb(80 45 18/.34),inset 0 0 0 3px #7d4724,inset 0 3px 0 5px rgb(255 226 176/.28),inset 0 -8px 14px rgb(60 25 6/.3)}
+.sign h1{position:relative;color:#fff6e4;font-size:clamp(38px,6vw,76px);line-height:1.02;text-align:center;text-shadow:0 2px 0 #6a3415,0 4px 9px rgb(50 20 4/.45)}
+.sign::before,.sign::after{content:"";position:absolute;bottom:calc(100% - 16px);width:7px;height:clamp(74px,9vw,106px);border-radius:4px;background:repeating-linear-gradient(-38deg,#e9cf9f 0 5px,#b98f56 5px 8px);box-shadow:2px 2px 3px rgb(80 45 18/.25)}
+.sign::before{left:13%}.sign::after{right:13%}
+.sign i{position:absolute;top:9px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe3a8,#b98a35 60%,#7b5516);box-shadow:0 2px 3px rgb(50 20 4/.5);z-index:1}
+.sign i:nth-of-type(1){left:calc(13% - 5px)}.sign i:nth-of-type(2){right:calc(13% - 5px)}
+.sign svg{position:absolute;right:-26px;bottom:-30px;width:clamp(74px,8vw,104px);height:auto;transform:rotate(-14deg);filter:drop-shadow(0 4px 5px rgb(80 30 40/.35))}
+.space.in .sign{animation:signswing 2.6s ease-out .2s 1 backwards}
+@keyframes signswing{0%{transform:translateY(-46px) rotate(-4deg);opacity:0}22%{opacity:1}30%{transform:rotate(3deg)}50%{transform:rotate(-2deg)}70%{transform:rotate(1.1deg)}86%{transform:rotate(-.5deg)}100%{transform:none}}
+@media (max-width:560px){.sign svg{right:-8px;bottom:-34px}}
+
+/* The toolkit sits right under the sign, compact enough to show when the notebook opens */
+.sp-research .signbox{margin-bottom:clamp(26px,3vw,36px);padding-top:clamp(44px,4.4vw,56px)}
+.sp-research .sign{padding-top:clamp(16px,1.8vw,24px);padding-bottom:clamp(18px,2vw,26px)}
+.sp-research .sign h1{font-size:clamp(36px,5vw,62px)}
+.kit{margin:0 0 clamp(34px,4.4vw,54px)}
+.kit>h2{font-size:clamp(30px,3.2vw,40px)}
+.kit>p{margin:2px 0 24px;font-size:16px}
+.kit-g{grid-template-columns:minmax(0,1.7fr) minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;gap:24px 18px}
+.kit-n{padding:22px 18px 10px}.kit-n h3{margin-bottom:4px;font-size:25px}
+.kit-n:first-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.kit-n:first-child li:nth-child(2){border-top:0}
+.kit-t{min-height:56px;padding:7px 0;gap:11px}.kit-t .ki{width:38px;height:38px;border-radius:11px}.kit-t svg{width:23px;height:23px}
+.kit-t b{font-size:15.5px}.kit-t small{font-size:13px;line-height:1.3}
+@media (max-width:900px){.kit-g{grid-template-columns:minmax(0,1fr);gap:22px}.kit-n ul,.kit-n:first-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.kit-n li:nth-child(2){border-top:0}}
+@media (max-width:560px){.kit-t{min-height:50px}.kit-t small{display:none}}
+
+/* a board with three resources only */
+@media (min-width:761px){.res.three{grid-template-columns:repeat(3,minmax(0,1fr))}.res.three li:first-child{grid-column:auto}}
+@media (max-width:760px){.res.three{grid-template-columns:minmax(0,1fr)}}
+.res.three li{padding:24px 24px 26px}.res.three svg{width:54px;height:54px}.res.three b{font-size:clamp(25px,2.3vw,31px)}.res.three span{font-size:15.5px;line-height:1.5}
+.board .res:last-child{margin-bottom:0}
+
+/* The laptop's other tabs: each one a screen with open windows. Serif for names, a typewriter face for dates, plain for reading. */
+.lap .tabs button{display:inline-flex;align-items:center;gap:9px}
+.lap .tabs button::before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b6c7}
+.lap .tabs button:nth-child(2)::before{background:#8fd3ae}.lap .tabs button:nth-child(3)::before{background:#ffc65c}.lap .tabs button:nth-child(4)::before{background:#a9b8ff}
+.win .panel.scr{padding:0 clamp(14px,2vw,26px) clamp(16px,2vw,26px)}
+.win .panel.scr:nth-of-type(4){background:linear-gradient(160deg,#143a3c 0%,#1f5a53 52%,#6f9c74 118%)}
+.win .panel.scr:nth-of-type(5){background:linear-gradient(160deg,#2b2350 0%,#7a4063 55%,#e0975a 122%)}
+.win .panel.scr:nth-of-type(6){background:linear-gradient(160deg,#1b2550 0%,#3b4b93 55%,#a58bd0 122%)}
+.scr-hi h3{margin:0;font-size:clamp(28px,3.2vw,40px)}
+.scr-hi p{margin:4px 0 16px;font-size:15px;opacity:.94}
+.scr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.scr-g.main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.scr-g.main .big{grid-row:span 2}
+.scr-g.wide{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.sw-win{overflow:hidden;border-radius:12px;background:#fffaf3;color:#2a1d16;box-shadow:0 0 0 1px rgb(0 0 0/.22),0 18px 36px rgb(10 5 25/.4)}
+.sw-bar{position:relative;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:var(--c);color:#fff}
+.sw-bar i{width:10px;height:10px;border-radius:50%;background:rgb(255 255 255/.85)}.sw-bar i+i{opacity:.7}.sw-bar i+i+i{opacity:.45}
+.sw-bar b{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;font-weight:600}
+.sw-in{padding:16px 18px 18px}
+.sw-when{display:inline-block;margin:0 0 8px;padding:3px 9px;border-radius:5px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);font:600 13px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+.sw-in h4{margin:0;font:400 clamp(26px,2.4vw,32px)/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;color:#2a1d16}
+.sw-org{margin:3px 0 0;font:italic 400 19px/1.25 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;color:color-mix(in srgb,var(--c) 82%,#000)}
+.sw-text{margin:8px 0 0;font-size:15px;line-height:1.45}
+.sw-points{margin:11px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.42}
+.sw-points li{position:relative;padding-left:25px}.sw-points li+li{margin-top:6px}
+.sw-points li::before{content:"";position:absolute;left:4px;top:4px;width:5px;height:10px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.sw-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.sw-nums div{padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.sw-nums b{display:block;font:400 26px/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;color:color-mix(in srgb,var(--c) 85%,#000);white-space:nowrap}
+.sw-nums span{font-size:13px;line-height:1.3;display:block}
+.sw-bars{margin-top:13px}.sw-bars p{margin:0 0 5px;font-size:13px;font-weight:700}
+.sw-bars div{display:grid;grid-template-columns:54px minmax(0,1fr) 62px;align-items:center;gap:8px;font-size:13px;line-height:1.6}
+.sw-bars i{height:11px;border-radius:3px;background:var(--c)}.sw-bars em{font:600 12.5px/1 ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.sw-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.sw-tiles>div{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-content:center;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 11%,#fff)}
+.sw-tiles>div:last-child:nth-child(odd){grid-column:1/-1}
+.sw-tiles span{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--c)}
+.sw-tiles svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sw-tiles b{align-self:end;font-size:15.5px;line-height:1.25}.sw-tiles small{font-size:13.5px;line-height:1.35}
+.sw-langs{margin:10px 0 0;padding:0;list-style:none}
+.sw-langs li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 0;border-top:1px solid #eadfd6}.sw-langs li:first-child{border-top:0}
+.sw-langs b{font:400 21px/1.15 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}.sw-langs small{grid-column:1/-1;font-size:13.5px}
+.sw-langs span{display:flex;gap:4px}.sw-langs i{width:22px;height:8px;border-radius:4px;background:#e6dcd4}.sw-langs i.on{background:var(--c)}
+.dk-go{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:15px;padding:0 18px;border:0;border-radius:99px;background:var(--c,#a53458);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 5px 12px rgb(30 10 30/.24);transition:scale .16s,filter .16s}
+.dk-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.dk-go:active{scale:.96}
+@media (hover:hover) and (pointer:fine){.dk-go:hover{filter:brightness(1.1)}.dk-go:hover svg{transform:translateX(4px)}}
+.desk .dw-b .dk-go{margin-top:12px;min-height:40px;font-size:14px}
+@media (max-width:760px){.scr-g,.scr-g.main,.scr-g.wide{grid-template-columns:minmax(0,1fr)}.sw-tiles{grid-template-columns:minmax(0,1fr)}.sw-in{padding:14px 14px 16px}.sw-nums b{font-size:23px}}
+
+.panel.scr .dk-menu{margin-bottom:clamp(14px,1.6vw,20px)}
+
+/* About me: a table with postcards on it */
+.ab{color:#3a2418}
+.ab-big{margin:0 auto;max-width:21ch;text-align:center;font:400 clamp(38px,6.2vw,82px)/1.06 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;text-wrap:balance}
+.ab-big b{font-weight:400;font-style:italic}.ab-big .k1{color:#b0416b}.ab-big .k2{color:#1f7a72}.ab-big .k3{color:#b3501f}
+.ab-intro{margin:18px auto 0;max-width:58ch;text-align:center;font-size:clamp(16px,1.4vw,18.5px)}
+.ab h2{margin:clamp(40px,5.4vw,68px) 0 20px;font:400 clamp(30px,3.6vw,46px)/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.ab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.ab-card{overflow:hidden;padding:11px 11px 0;border-radius:6px;background:#fffdf8;box-shadow:0 14px 28px rgb(90 50 20/.22);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ab-card:nth-child(1){transform:rotate(-1.8deg)}.ab-card:nth-child(2){transform:rotate(1.2deg) translateY(8px)}.ab-card:nth-child(3){transform:rotate(-.8deg)}
+@media (hover:hover) and (pointer:fine){.ab-card:hover{transform:rotate(0) translateY(-6px)}}
+.ab-card svg{display:block;width:100%;height:auto;border-radius:3px}
+.ab-card>div{position:relative;padding:14px 8px 18px}
+.ab-card small{position:absolute;right:4px;top:-20px;padding:5px 11px;border-radius:4px;background:#b0416b;color:#fff;font:600 12.5px/1.3 ui-monospace,Menlo,Consolas,monospace;transform:rotate(4deg);box-shadow:0 3px 7px rgb(70 20 40/.3)}
+.ab-card h3{margin:0;font:400 31px/1.05 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+.ab-card em{display:block;font:italic 400 19px/1.3 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;color:#97451d}
+.ab-card p{margin:8px 0 0;font-size:15.5px;line-height:1.5}
+.ab-langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0 0 12px;list-style:none}
+.ab-langs li{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:158px;padding:18px 18px 16px;border-radius:22px 22px 22px 5px;color:#fff;background:#b0416b;box-shadow:0 10px 20px rgb(90 40 20/.2)}
+.ab-langs li:nth-child(2){background:#1f6f69;border-radius:22px 22px 5px 22px;transform:translateY(12px)}.ab-langs li:nth-child(3){background:#3b56a8}.ab-langs li:nth-child(4){background:#a84a1c;border-radius:22px 22px 5px 22px;transform:translateY(12px)}.ab-langs li:nth-child(5){background:#74459c}
+.ab-langs b{font:400 clamp(25px,2.3vw,31px)/1.25 "Instrument Serif","Instrument Serif Fallback",Georgia,"Noto Sans Sinhala","Noto Sans Tamil","Noto Sans Devanagari",sans-serif;overflow-wrap:anywhere}
+.ab-langs i{font-size:14px;opacity:.92}
+.ab-langs span{margin-top:auto;padding-top:12px;font-size:16px;font-weight:700;line-height:1.2}.ab-langs small{font-size:13.5px;line-height:1.3}
+.ab-love{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ab-love article{padding:20px 20px 22px;border-radius:18px;background:rgb(255 253 248/.72)}
+.ab-love svg{width:46px;height:46px;padding:9px;border-radius:50%;background:#f3c9b0;fill:none;stroke:#8a3a1c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ab-love article:nth-child(2) svg{background:#f3c3d1;stroke:#8f2f55}.ab-love article:nth-child(3) svg{background:#bfe0d8;stroke:#1a5a55}.ab-love article:nth-child(4) svg{background:#d9cdf0;stroke:#5a3a86}
+.ab-love h3{margin:12px 0 5px;font:400 26px/1.1 "Instrument Serif","Instrument Serif Fallback",Georgia,serif}.ab-love p{margin:0;font-size:15.5px;line-height:1.5}
+.ab-road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.ab-road li{position:relative;padding:26px 20px 0 0}.ab-road li::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:#c98f66}
+.ab-road li::after{content:"";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:#b0416b;box-shadow:0 0 0 4px #ecd8c1}
+.ab-road b{display:block;font:600 16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#97451d}.ab-road span{display:block;margin-top:4px;font-size:15.5px;line-height:1.45}
+.ab-go{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(36px,4.6vw,56px) 0 0}
+.ab-go a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:#3a2418;color:#fff6ea;font-weight:700;text-decoration:none}.ab-go a+a{background:none;color:#3a2418;box-shadow:inset 0 0 0 2px #3a2418}
+@media (max-width:900px){.ab-langs{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-langs li,.ab-langs li:nth-child(n){transform:none;min-height:140px}.ab-langs li:first-child{grid-column:1/-1;min-height:0}.ab-love{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+@media (max-width:680px){.ab-cards{grid-template-columns:minmax(0,1fr);gap:26px}.ab-card:nth-child(n){transform:none}.ab-love{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* On a wide screen each window keeps its button at the top, so it always shows without scrolling */
+@media (min-width:761px){.sw-in{position:relative;padding:14px 18px 15px}.sw-in .dk-go{position:absolute;top:11px;right:14px;min-height:36px;margin:0;padding:0 15px;font-size:14px}.sw-in .dk-go::after{content:"";position:absolute;inset:-4px 0}
+.scr-hi{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-bottom:14px}.scr-hi p{margin:0}.panel.scr .dk-menu{margin-bottom:12px}
+.sw-when{margin-bottom:9px}.sw-points li+li{margin-top:4px}.sw-points{margin-top:9px}.sw-nums,.sw-bars,.sw-tiles{margin-top:10px}.sw-nums div{padding:7px 11px}.sw-bars div{line-height:1.4}.sw-langs{margin-top:12px}.sw-langs li{padding:6px 0}.win .panel.scr{padding-bottom:16px}}
+.sp-about .signbox{margin-bottom:clamp(26px,3vw,38px)}
+
+/* Packaging board: two photos above the steps */
+.bphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);max-width:900px;margin:6px auto clamp(28px,3.4vw,42px)}
+.bphotos figure{margin:0;padding:10px 10px 13px;border-radius:5px;background:#fffdf9;color:#242d4b;box-shadow:0 12px 24px rgb(90 20 50/.28);transform:rotate(-1.4deg)}
+.bphotos figure+figure{transform:rotate(1.4deg)}
+.bphotos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.bphotos figcaption{margin-top:9px;text-align:center;font:400 22px/1.15 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;text-wrap:balance}
+@media (max-width:620px){.bphotos{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* A card's link to the full project */
+.slot-go{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:16px;padding:0 18px;border-radius:99px;background:#2d4f8f;color:#fff;font-size:15px;font-weight:700;text-decoration:none;transition:scale .16s,background .16s}
+.slot-go svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slot-go:active{scale:.96}
+@media (hover:hover) and (pointer:fine){.slot-go:hover{background:#1f3b70}}
+
+/* Graduation: the wide honours certificate beside the tall diploma page */
+.dip-row:has(button:nth-child(2):last-child){grid-template-columns:minmax(0,1.96fr) minmax(0,1fr);max-width:500px;align-items:start}
+.dip-row:has(button:nth-child(2):last-child) button:first-child{aspect-ratio:1.47}
+.dip-row:has(button:nth-child(2):last-child) button:first-child img{object-position:50% 50%}

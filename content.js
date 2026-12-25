@@ -264,7 +264,7 @@ window.WORLD = {
             { name: "Claude Code", icon: "ai", color: "#c4683f", line: "It helps me answer Vivian’s DMs, so every customer gets a quick, personal reply.", chips: ["AI customer replies"] },
             { name: "This site", icon: "site", color: "#b9632d", line: "You’re standing in it. I built this room to show you my work.", chips: ["Website design"] },
             { name: "Excel", icon: "sheet", color: "#3f8f63", line: "Rows, columns, answers. I tracked key figures in it at Hayleys Group.", chips: ["PivotTables", "XLOOKUP", "VLOOKUP"], go: ["Check out my finance side", "tab:Finance experience"] },
-            { name: "Power BI", icon: "bi", color: "#9a7008", line: "Numbers land better when you can see them, so I’m learning to turn them into dashboards.", chips: ["Currently learning"] },
+            { name: "Power BI", icon: "bi", color: "#9a7008", line: "Numbers land better when you can see them, so I learned to turn them into dashboards.", chips: ["Course completed, December 2026"], go: ["See the certificate", "#certificate-6"] },
             { name: "SPSS", icon: "stats", color: "#5e4a94", line: "100 people, two Christmas ads, one question: can we feel it when AI made it? My thesis lives here.", chips: ["t-tests", "MANOVA", "Regression"], go: ["Check out my thesis", "#research"] },
             { name: "HubSpot", icon: "hub", color: "#d2604a", line: "Certified in social media, and yes, it’s framed on my wall.", chips: ["Certified, February 2026"], go: ["See the certificate", "#certificate-3"] },
             { name: "Targeted ads", icon: "ads", color: "#a53458", line: "Ten months of organic first, then paid ads on top.", chips: ["Paid social"] },
@@ -273,7 +273,7 @@ window.WORLD = {
             { name: "Word", icon: "doc", color: "#3d68ad", line: "Structured reports, in on deadline.", chips: ["Reports"] },
             { name: "Outlook", icon: "mail", color: "#2f7fa8", line: "Where my work emails go out from.", chips: ["Email"] }
           ],
-          body: "From my work on Vivian:\n\n• Content planning and copywriting\n• Shooting and editing in CapCut\n• Instagram insights and post performance\n• Targeted ads\n• Customer replies automated with AI (Claude Code)\n\nTools:\n\n• Microsoft Excel (PivotTables, XLOOKUP, VLOOKUP), Word, PowerPoint and Outlook\n• HubSpot (certified)\n• IBM SPSS Statistics\n• AI animation in Higgsfield\n• Website design: I built this site" },
+          body: "From my work on Vivian:\n\n• Content planning and copywriting\n• Shooting and editing in CapCut\n• Instagram insights and post performance\n• Targeted ads\n• Customer replies automated with AI (Claude Code)\n\nTools:\n\n• Microsoft Excel (PivotTables, XLOOKUP, VLOOKUP), Word, PowerPoint and Outlook\n• Power BI (course completed)\n• HubSpot (certified)\n• IBM SPSS Statistics\n• AI animation in Higgsfield\n• Website design: I built this site" },
         { title: "Professional competencies", note: "How I work: the strengths employers can count on.",
           screen: { hi: "What you can count on", sub: "How I work, and the languages I do it in.", layout: "wide",
             wins: [
@@ -345,13 +345,14 @@ window.WORLD = {
     certificates: {
       object: "cert-5", kicker: "The wall", title: "Certificates and awards",
       lede: "Each frame on my wall stands for a qualification. Tap one to see it.",
-      /* One entry per frame, in the order cert-1 to cert-5 above. pic = a picture of the certificate, shown in the frame (tall: true for an upright page). */
+      /* One entry per frame, in the order cert-1 to cert-5 above. Entries after the fifth have no frame in the room picture, so they appear on the wall page only. pic = a picture of the certificate, shown in the frame (tall: true for an upright page). */
       items: [
         { name: "BA International Trade and Finance", institution: "Istanbul Medipol University", date: "2022 to 2026", details: "High Honour student, GPA 3.65 out of 4.00. Taught in English. Coursework included customer relationship management, international business negotiations, consumer behaviour, brand management and e-commerce.", file: "", pic: "d/diploma-1.jpg", tall: true },
         { name: "Merit Scholarship", institution: "Istanbul Medipol University", date: "", details: "Earned by staying at the top of my department, consistently, for all four years.", file: "" },
         { name: "HubSpot Social Media Certification", institution: "HubSpot Academy", date: "February 2026", details: "Social monitoring, content strategy, social engagement, social media policies and social ROI. Valid until March 2028.", file: "", pic: "d/cert-hubspot.jpg" },
         { name: "120-Hour TESOL / TEFL Certificate", institution: "World TESOL Academy", date: "August 2024", details: "An accredited course in teaching English to non-native students, in the classroom and online.", file: "", pic: "d/cert-tesol.jpg" },
-        { name: "High Honours Certificate", institution: "Istanbul Medipol University", date: "12 June 2026", details: "Yüksek Onur Belgesi in Turkish. Awarded for my results when I graduated from International Trade and Finance (English) as a high honours student.", file: "", pic: "d/cert-honours.jpg" }
+        { name: "High Honours Certificate", institution: "Istanbul Medipol University", date: "12 June 2026", details: "Yüksek Onur Belgesi in Turkish. Awarded for my results when I graduated from International Trade and Finance (English) as a high honours student.", file: "", pic: "d/cert-honours.jpg" },
+        { name: "Complete Guide to Power BI for Data Analysts", institution: "Microsoft Press, on LinkedIn Learning", date: "25 December 2026", details: "Completed the full course, 8 hours 33 minutes. Skills covered: data analysis and Microsoft Power BI.", file: "", pic: "d/cert-powerbi.jpg" }
       ]
     }
   }

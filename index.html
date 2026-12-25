@@ -1327,8 +1327,8 @@ async function mountVivian() {
 let current = null, lastObj = null, token = 0;
 const parse = h => {
   h = (h || "").replace(/^#/, "");
-  const m = h.match(/^certificate-([1-5])$/);
-  if (m) return { key: "certificates", cert: +m[1] - 1 };
+  const m = h.match(/^certificate-([1-9]\d*)$/);
+  if (m && +m[1] <= S.certificates.items.length) return { key: "certificates", cert: +m[1] - 1 };
   if (h !== "room" && Object.hasOwn(S, h)) return { key: h, cert: 0 };
   return null;
 };
@@ -1358,7 +1358,7 @@ function open(p, instant) {
   current = p.key;
   if (p.key === "vivian") { backToBox(); vbox.classList.remove("open"); vbox.querySelector(".grid").inert = true; }
   const h = location.hash.slice(1);
-  const objId = lastObj && objById(lastObj)?.space === h ? lastObj : (p.key === "certificates" ? "cert-" + (p.cert + 1) : S[p.key].object);
+  const objId = lastObj && objById(lastObj)?.space === h ? lastObj : (p.key === "certificates" && objById("cert-" + (p.cert + 1)) ? "cert-" + (p.cert + 1) : S[p.key].object);
   lastObj = objId;
   if (p.key === "contact") {
     phone.querySelector(".appview")?.remove();
